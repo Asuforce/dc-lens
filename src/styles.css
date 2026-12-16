@@ -4,6 +4,9 @@
   background: #f7f5f0;
   line-height: 1.6;
   color-scheme: light;
+  --control-radius: 4px;
+  --rule: #deded8;
+  --accent: #365e83;
 }
 * {
   box-sizing: border-box;
@@ -14,13 +17,12 @@ body {
 header {
   background: #fdfcf9;
   color: #262b30;
-  border-bottom: 1px solid #deded8;
+  border-bottom: 1px solid var(--rule);
   padding: 2rem 0;
 }
 h1,
 h2,
-h3,
-h1 {
+h3 {
   margin-bottom: 0.5rem;
 }
 .container {
@@ -34,7 +36,7 @@ section {
   margin-block: 2rem;
 }
 .privacy {
-  border-left: 2px solid #365e83;
+  border-left: 2px solid var(--accent);
   padding: 1rem;
   background: #eeede7;
   color: #50565a;
@@ -57,28 +59,28 @@ button {
   font: inherit;
   padding: 0.75rem;
   border: 1px solid #858b90;
-  border-radius: 0.5rem;
+  border-radius: var(--control-radius);
   max-width: 100%;
   background: #fff;
   color: #262b30;
 }
 button {
   cursor: pointer;
-  background: #365e83;
+  background: var(--accent);
   color: #fff;
-  border-color: #365e83;
+  border-color: var(--accent);
   font-weight: 500;
 }
 button:hover {
   background: #284967;
 }
 :focus-visible {
-  outline: 3px solid #365e83;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 fieldset {
   margin: 1rem 0;
-  border: 1px solid #deded8;
+  border: 1px solid var(--rule);
 }
 .event {
   display: flex;
@@ -91,8 +93,6 @@ h3 {
 }
 p {
   margin-top: 0;
-}
-p {
   max-width: 76ch;
 }
 header p {
@@ -106,8 +106,8 @@ form > p {
 .cards > div {
   background: #fdfcf9;
   padding: 1rem;
-  border: 1px solid #deded8;
-  border-radius: 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--control-radius);
 }
 .cards h3 {
   font-size: 1rem;
@@ -139,7 +139,7 @@ th,
 td {
   text-align: left;
   padding: 0.5rem;
-  border-bottom: 1px solid #deded8;
+  border-bottom: 1px solid var(--rule);
   white-space: nowrap;
 }
 .chart-scroll {
@@ -165,7 +165,7 @@ svg text {
   stroke-width: 3;
 }
 .first {
-  stroke: #365e83;
+  stroke: var(--accent);
 }
 .second {
   stroke: #686e74;
@@ -195,16 +195,19 @@ footer {
 
 /* Polish follows unslop by Damir Sokolovsky (@heydamir), CC BY 4.0. */
 h1 {
-  font-size: 2rem;
-  font-weight: 500;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-top: 0;
 }
 h2 {
-  font-size: 1.5rem;
-  font-weight: 500;
+  font-size: clamp(1.375rem, 1.25rem + 0.5vw, 1.625rem);
+  font-weight: 650;
+  line-height: 1.3;
   margin-bottom: 1rem;
 }
 a {
-  color: #365e83;
+  color: var(--accent);
   text-underline-offset: 4px;
 }
 input,
@@ -216,7 +219,7 @@ input[type="checkbox"],
 input[type="radio"] {
   width: auto;
   min-height: auto;
-  accent-color: #365e83;
+  accent-color: var(--accent);
 }
 input,
 select,
@@ -226,27 +229,35 @@ table,
 }
 button {
   min-height: 44px;
-  transition:
-    background-color 140ms ease-out,
-    border-color 140ms ease-out;
+}
+@media (prefers-reduced-motion: no-preference) {
+  button {
+    transition:
+      background-color 140ms ease-out,
+      border-color 140ms ease-out;
+  }
 }
 button[type="button"] {
   background: transparent;
-  color: #365e83;
+  color: var(--accent);
   border-color: #858b90;
 }
 button[type="button"]:hover {
   background: #eeede7;
-  border-color: #365e83;
+  border-color: var(--accent);
 }
 #form-container {
   background: #fdfcf9;
-  border: 1px solid #deded8;
-  border-radius: 16px;
+  border: 1px solid var(--rule);
+  border-radius: var(--control-radius);
   padding: 24px;
 }
 #form-container > button {
   margin-bottom: 24px;
+}
+#form-container > button[aria-expanded="true"] {
+  background: #eeede7;
+  border-color: var(--accent);
 }
 .form-grid {
   gap: 24px;
@@ -254,7 +265,7 @@ button[type="button"]:hover {
 fieldset {
   min-width: 0;
   padding: 24px;
-  border-radius: 8px;
+  border-radius: var(--control-radius);
 }
 legend {
   padding-inline: 8px;
@@ -300,12 +311,14 @@ footer {
   color: #565c61;
 }
 footer {
-  border-top: 1px solid #deded8;
+  border-top: 1px solid var(--rule);
   padding-top: 24px;
 }
 @media (max-width: 600px) {
   #form-container,
-  fieldset {
+  fieldset,
+  .cards > div,
+  #output .current-difference {
     padding: 16px;
   }
   .form-grid {
@@ -322,7 +335,12 @@ footer {
 .current-difference {
   padding: 24px;
   background: #fdfcf9;
-  border-block: 1px solid #deded8;
+  border: 1px solid var(--rule);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: var(--control-radius);
+}
+.cards > .current-difference {
+  border-inline-start: 3px solid var(--accent);
 }
 .current-difference h3 {
   font-size: 1rem;
@@ -330,9 +348,10 @@ footer {
 }
 .current-difference .difference-value,
 .cards .current-difference p {
-  font-size: 2rem;
-  font-weight: 500;
+  font-size: clamp(1.625rem, 1.375rem + 1vw, 2.125rem);
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
 }
 th:not(:first-child),
 td:not(:first-child) {
@@ -385,7 +404,7 @@ td:not(:first-child) {
   padding: 0;
   width: 24px;
   min-height: 24px;
-  border-radius: 50%;
+  border-radius: var(--control-radius);
 }
 .field-tooltip {
   display: none;
@@ -397,7 +416,7 @@ td:not(:first-child) {
   padding: 12px;
   background: #262b30;
   color: #fff;
-  border-radius: 8px;
+  border-radius: var(--control-radius);
   z-index: 5;
   font-weight: 400;
 }
