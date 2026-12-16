@@ -404,7 +404,7 @@ td:not(:first-child) {
   padding: 0;
   width: 24px;
   min-height: 24px;
-  border-radius: var(--control-radius);
+  border-radius: 50%;
 }
 .field-tooltip {
   display: none;
