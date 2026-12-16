@@ -351,6 +351,7 @@ test("compares session scenarios without persistence or requests", async ({ page
 });
 
 test("warns when DC contribution exceeds the cap", async ({ page }) => {
+  await page.clock.setFixedTime(new Date("2026-11-15T03:00:00Z"));
   await page.goto("/");
   await fill(page);
   await page.locator('[name="dcContribution"]').fill("70000");
