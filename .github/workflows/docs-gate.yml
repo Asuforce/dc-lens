@@ -32,5 +32,6 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
           # A changed classifier must never be able to skip its own checks.
-          git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- .github/scripts/docs-only.sh || exit 0
+          git diff --quiet "$BASE_SHA" "$HEAD_SHA" -- \
+            .github/scripts/docs-only.sh .github/workflows/docs-gate.yml || exit 0
           bash .github/scripts/docs-only.sh "$GITHUB_EVENT_NAME" "$BASE_SHA" "$HEAD_SHA" >> "$GITHUB_OUTPUT"
