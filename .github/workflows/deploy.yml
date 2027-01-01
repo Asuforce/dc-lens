@@ -9,10 +9,16 @@ permissions:
 
 concurrency:
   group: deploy
+  # Keep pending deployments when a docs-only push enters the queue.
+  queue: max
   cancel-in-progress: false
 
 jobs:
+  docs_gate:
+    uses: ./.github/workflows/docs-gate.yml
   deploy:
+    needs: docs_gate
+    if: ${{ !cancelled() && needs.docs_gate.outputs.docs_only != 'true' }}
     runs-on: ubuntu-latest
     environment: production
     steps:
