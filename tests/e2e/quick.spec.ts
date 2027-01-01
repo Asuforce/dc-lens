@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./fixtures.ts";
 
 test("three inputs calculate and update without sending input data", async ({ page }) => {
   await page.goto("/");

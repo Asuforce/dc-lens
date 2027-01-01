@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { test } from "./fixtures.ts";
 import { fill } from "./helpers.ts";
 
 test("switches detailed mode while keeping inputs local", async ({ page }) => {
