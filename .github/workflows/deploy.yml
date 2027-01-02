@@ -17,6 +17,8 @@ jobs:
   docs_gate:
     uses: ./.github/workflows/docs-gate.yml
   deploy:
+    # ハードな時間上限（ASU-113）。当たった場合は上限を上げる前に原因を調べること。
+    timeout-minutes: 15
     needs: docs_gate
     if: ${{ !cancelled() && needs.docs_gate.outputs.docs_only != 'true' }}
     runs-on: ubuntu-latest
